@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-charcoal-950: #0F1214;
+  --color-charcoal-900: #16191D;
+  --color-charcoal-850: #1B2025;
+  --color-charcoal-800: #22282E;
+  --color-charcoal-700: #303840;
+  --color-charcoal-600: #4A545E;
+  --color-charcoal-500: #68737E;
+  --color-charcoal-400: #8B95A0;
+  --color-charcoal-300: #B3BBC3;
+  --color-charcoal-200: #D5DBE0;
+  --color-charcoal-100: #E9ECEF;
+  --color-charcoal-50: #F4F6F7;
+
+  --color-emerald-950: #052E22;
+  --color-emerald-900: #064231;
+  --color-emerald-800: #085640;
+  --color-emerald-700: #0B6B4F;
+  --color-emerald-600: #0E8763;
+  --color-emerald-500: #14A87B;
+  --color-emerald-400: #35C496;
+  --color-emerald-100: #D6F5EA;
+  --color-emerald-50: #ECFDF7;
+
+  --color-gold-900: #4A3712;
+  --color-gold-800: #6E521C;
+  --color-gold-700: #8C6A29;
+  --color-gold-600: #A88135;
+  --color-gold-500: #C49B47;
+  --color-gold-400: #D6B469;
+  --color-gold-300: #E4CA8D;
+  --color-gold-100: #F7EFD9;
+  --color-gold-50: #FBF7EC;
+
+  --color-parchment: #F7F5F0;
+  --font-sans: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Georgia", "Cambria", "Times New Roman", serif;
+}
+
+:root {
+  color-scheme: light;
+  --bg-app: #F5F3EE;
+  --bg-card: #FFFFFF;
+  --bg-subtle: #EFEDE7;
+  --border-color: #E2DDD2;
+  --text-primary: #181C20;
+  --text-secondary: #535C65;
+  --text-muted: #76808A;
+  --accent-emerald: #0B6B4F;
+  --accent-gold: #A88135;
+  --shadow-card: 0 1px 2px rgba(22, 25, 29, 0.04), 0 1px 3px rgba(22, 25, 29, 0.03);
+}
+
+.dark {
+  color-scheme: dark;
+  --bg-app: #0E1114;
+  --bg-card: #161A1E;
+  --bg-subtle: #1D2227;
+  --border-color: #293038;
+  --text-primary: #F1F3F5;
+  --text-secondary: #B2BAC2;
+  --text-muted: #7F8994;
+  --accent-emerald: #1FA67A;
+  --accent-gold: #D4AF5A;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.surface-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-card);
+}
+
+.surface-subtle {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(104, 115, 126, 0.3);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(104, 115, 126, 0.5);
+}
+
+/* Printable document styling */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .surface-card {
+    border: 1px solid #d1d5db !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+  }
+  .print-reset-layout {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+}
+
+.print-only {
+  display: none;
+}
+
+/* Focus ring accessibility */
+:focus-visible {
+  outline: 2px solid var(--accent-emerald);
+  outline-offset: 2px;
+}
